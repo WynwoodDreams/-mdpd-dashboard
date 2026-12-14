@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 62">
+ <defs>
+  <linearGradient id="bands" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0.68" stop-color="#fffaf1"/><stop offset=".68" stop-color="#070b10"/>
+   <stop offset="0.705" stop-color="#070b10"/><stop offset=".705" stop-color="#16e4ee"/>
+   <stop offset=".78" stop-color="#16e4ee"/><stop offset=".78" stop-color="#070b10"/>
+   <stop offset=".805" stop-color="#070b10"/><stop offset=".805" stop-color="#ff9228"/>
+   <stop offset=".89" stop-color="#ff9228"/><stop offset=".89" stop-color="#070b10"/>
+   <stop offset=".915" stop-color="#070b10"/><stop offset=".915" stop-color="#ff452a"/>
+  </linearGradient>
+ </defs>
+ <path fill="url(#bands)" fill-rule="evenodd" d="M0 61 41 2H74L73 31 106 2H140L108 61H81L98 31 65 61H49L50 31 29 61ZM114 61 146 2H174L142 61ZM148 61 208 2H232L245 61H216L214 52H185L177 61ZM195 37H212L209 22Z"/>
+ <path fill="#16e4ee" d="M237 17 240 12H250L251 10H245Q240 10 243 6L244 4Q246 1 250 1H262L259 6H249L248 8H254Q259 8 256 13L255 15Q253 17 250 17ZM256 17 264 1H270L262 17Z"/>
+</svg>

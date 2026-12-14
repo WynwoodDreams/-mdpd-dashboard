@@ -1,33 +1,27 @@
-// Vercel serverless proxy for the MDPD traffic feed.
-// Lives at /api/traffic — the frontend tries this first, then the MDPD API
-// directly, then the embedded fallback data.
-const UPSTREAM = 'https://traffic.mdpd.com/api/traffic';
-const UPSTREAM_TIMEOUT_MS = 8000;
+import { normalize } from '../src/traffic.js'
+
+const source = 'https://traffic.mdpd.com/api/'
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET');
-  // Edge cache for 30s; serve stale for a further 60s while revalidating,
-  // so every dashboard tab polling at 60s shares at most ~2 upstream hits/min.
-  res.setHeader('Cache-Control', 's-maxage=30, stale-while-revalidate=60');
-
-  if (req.method !== 'GET') {
-    res.status(405).json({ error: 'Method not allowed' });
-    return;
-  }
-
+  res.setHeader('Cache-Control', 'no-store, max-age=0')
+  res.setHeader('CDN-Cache-Control', 'no-store')
+  res.setHeader('Access-Control-Allow-Origin', '*')
+  if (req.method !== 'GET') return res.status(405).json({ error: 'GET required' })
   try {
-    const response = await fetch(UPSTREAM, {
-      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
-      headers: { 'Accept': 'application/json' }
-    });
-    if (!response.ok) throw new Error(`MDPD API returned ${response.status}`);
-    const data = await response.json();
-    if (!Array.isArray(data)) throw new Error('MDPD API returned a non-array payload');
-    res.status(200).json(data);
-  } catch (err) {
-    // Don't let the edge cache a failure.
-    res.setHeader('Cache-Control', 'no-store');
-    res.status(502).json({ error: 'Failed to reach MDPD API', detail: err.message });
+    const response = await fetch(source, {
+      signal: AbortSignal.timeout(8000),
+      cache: 'no-store',
+      headers: { Accept: 'application/json', 'Cache-Control': 'no-cache' },
+    })
+    if (!response.ok) throw Error('County HTTP ' + response.status)
+    const rows = await response.json()
+    const checked = Date.now()
+    const reports = normalize(rows, checked)
+    res.setHeader('X-Checked-At', new Date(checked).toISOString())
+    res.setHeader('X-Excluded-Reports', String(rows.length - reports.length))
+    return res.status(200).json(reports)
+  } catch (error) {
+    console.warn('County traffic feed:', error.message)
+    return res.status(502).json({ error: 'Current Miami-Dade reports could not be verified.' })
   }
 }
