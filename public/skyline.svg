@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 100" fill="none">
+<defs>
+ <linearGradient id="glow" x2="0" y2="1"><stop stop-color="#ffc154"/><stop offset=".5" stop-color="#ff7639"/><stop offset="1" stop-color="#f53c52"/></linearGradient>
+ <pattern id="windows" width="6" height="5" patternUnits="userSpaceOnUse"><path d="M0 1h3" stroke="#42b7c6" opacity=".52"/></pattern>
+ <pattern id="stripes" width="4" height="7" patternUnits="userSpaceOnUse"><rect width="4" height="5" fill="white"/></pattern>
+ <mask id="mask"><rect width="560" height="100" fill="url(#stripes)"/></mask>
+ <g id="tree" fill="#060a0f" stroke="#40939c" stroke-width="1.1">
+  <path d="M0 0Q8-40-4-78Q4-61 6-35L7 0Z"/>
+  <path d="M-3-75Q-17-99-38-83L-24-86-27-83Q-16-85-3-75Q-24-87-44-65L-30-72-34-66-23-73-25-69Q-11-77-3-75Q-32-74-29-43L-22-59-22-53-17-63-17-60Q-12-70-3-75Q10-69 18-49L18-58 23-51Q20-71-3-75Q17-80 33-62L29-69 39-63Q23-87-3-75Q14-90 24-85L19-88 29-87Q12-97-3-75Q-4-90-18-98L-14-90-20-93Q-7-83-3-75Z"/>
+ </g>
+</defs>
+<path fill="url(#glow)" d="M223 85a73 73 0 0 1 146 0Z" mask="url(#mask)"/>
+<path fill="#0d2830" stroke="#29616a" d="M0 90H98V78H122V65H148V71H180V53H198V58H237V49H254V73H282V38H303V65H330V56H379V68H425V61H453V81H560V101H0Z"/>
+<g stroke="#4cb7c6" stroke-width="1" fill="#081319" stroke-linejoin="round">
+ <path d="M140 97V72H160V61H175V87H186V40H202V81H210V29L229 21V80H236V46H251V70H262V37H267V28H271V23H275V28H279V37H283V86H293V64H304V53H315V90H322V30H336V40H343V82H352V14L373 25V87H381V50H393V39H405V84H416V66H443V97Z"/>
+ <path d="M194 42V78M225 26V78M273 2V24M268 36V68M280 36V68M333 32V80M356 21V81M361 24V86M399 40V86" opacity=".65"/>
+</g>
+<path d="M142 75H158V92H142ZM188 42H193V87H188ZM213 30H223V79H213ZM238 50H249V87H238ZM270 37H278V87H270ZM305 56H314V87H305ZM324 34H331V87H324ZM363 28H371V87H363ZM383 53H391V87H383ZM419 68H440V87H419Z" fill="url(#windows)"/>
+<path d="M0 82H165L200 68H386L419 80H560" stroke="#13b9cb" stroke-width="2"/>
+<path d="M0 86H165L200 72H386L419 84H560M0 90H165L200 76H386L419 88H560" stroke="#ec6a35" stroke-width="1.5"/>
+<path d="M0 94H165L200 80H386L419 92H560V100H0Z" fill="#070d11"/>
+<use href="#tree" transform="translate(130 100) scale(.85)"/><use href="#tree" transform="translate(94 100) scale(-.57 .57)"/><use href="#tree" transform="translate(457 100) scale(-.97 .97)"/><use href="#tree" transform="translate(491 100) scale(.65)"/>
+</svg>
