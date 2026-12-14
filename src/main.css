@@ -1261,3 +1261,6 @@ footer svg {
     bottom: auto;
   }
 }
+.osm-streets {
+  filter: invert(1) hue-rotate(180deg) saturate(0.7) brightness(0.96) contrast(0.88);
+}

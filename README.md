@@ -23,6 +23,6 @@ The proxy deduplicates by creation time and address, filters invalid timestamps,
 
 Use Node 24 and npm. Install with `npm ci`, run `npm run dev` for Vite with the real proxy, `npm test` for the feed checks, and `npm run build` for production. Vercel serves dist and the function in api/traffic.js. No API keys are required. The project retains Vercel Web Analytics.
 
-The map uses MapLibre GL with an original street style using OpenFreeMap / OpenMapTiles / OpenStreetMap, Esri imagery, and a Leaflet / CARTO street fallback when WebGL is unavailable. Supercluster groups nearby reports. Interface fonts and libraries bundle locally. Basemap and alert availability depend on their providers.
+The map uses MapLibre GL with an original street style using OpenFreeMap / OpenMapTiles / OpenStreetMap, Esri imagery, and a Leaflet / OpenStreetMap street fallback when WebGL is unavailable. Supercluster groups nearby reports. Interface fonts and libraries bundle locally. Basemap and alert availability depend on their providers.
 
 The original design and performance planning files document the earlier version only.

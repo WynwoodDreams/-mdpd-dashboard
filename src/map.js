@@ -22,7 +22,7 @@ function imageryLoading(active) {
   $('sat').classList.toggle('loading', active)
   $('sat').setAttribute('aria-busy', String(active))
 }
-const dark = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+const streetsUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
 
 async function raster(moved, close, toast) {
   const { default: L } = await import('leaflet')
@@ -32,7 +32,10 @@ async function raster(moved, close, toast) {
     invert(home),
     10,
   )
-  const streets = L.tileLayer(dark, { attribution: '© OpenStreetMap contributors © CARTO' }).addTo(map)
+  const streets = L.tileLayer(streetsUrl, {
+    className: 'osm-streets',
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(map)
   const sat = L.tileLayer(imagery, { attribution: credit })
   sat.on('loading', () => imageryLoading(true))
   sat.on('load', () => imageryLoading(false))
